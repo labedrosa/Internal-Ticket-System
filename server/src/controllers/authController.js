@@ -1,5 +1,6 @@
 const User = require("../models/User");
 const { signToken } = require("../utils/jwt");
+const { logAudit } = require("../utils/auditLog");
 
 exports.register = async (req, res) => {
   const { fullName, email, password, role } = req.body;
@@ -21,6 +22,14 @@ exports.login = async (req, res) => {
   if (!ok) return res.status(401).json({ message: "Invalid credentials" });
 
   const token = signToken({ id: user._id, role: user.role });
+
+  // ✅ Audit Log for successful login
+await logAudit({
+  action: "LOGIN",
+  resourceType: "Auth",
+  user: user._id,
+  req,
+});
 
   res.json({
     token,

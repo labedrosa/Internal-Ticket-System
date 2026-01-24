@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 /*
-  ✅ Embedded Schema (Imbedded)
+   Embedded Schema (Imbedded)
   timeline will be stored INSIDE the Ticket document
 */
 const timelineSchema = new mongoose.Schema(
@@ -27,7 +27,7 @@ const timelineSchema = new mongoose.Schema(
 );
 
 /*
-  ✅ Main Ticket Schema
+   Main Ticket Schema
 */
 const ticketSchema = new mongoose.Schema(
   {
@@ -54,12 +54,21 @@ const ticketSchema = new mongoose.Schema(
       default: "MEDIUM",
     },
 
-    // ✅ Referenced relations
-    department: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Department",
-      required: true,
-    },
+    //  Referenced relations
+  //  Referenced relations
+department: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Department",
+  required: true,
+},
+
+//  Department Type 
+departmentType: {
+  type: String,
+  required: true,
+  trim: true,
+},
+
 
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
@@ -73,7 +82,7 @@ const ticketSchema = new mongoose.Schema(
       default: null,
     },
 
-    // ✅ Embedded relation
+    //  Embedded relation
     
     timeline: {
       type: [timelineSchema],
